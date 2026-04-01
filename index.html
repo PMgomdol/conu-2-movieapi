@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 영화 뽑기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <span class="title-icon">🎬</span>
+    <h1>오늘의 영화 뽑기</h1>
+    <p class="subtitle">현재 상영 중인 영화 중 한 편을 랜덤으로 추천해드려요</p>
+  </header>
+
+  <main>
+    <div class="machine-area">
+
+      <!-- 캡슐 뽑기 머신 SVG -->
+      <svg class="machine-svg" viewBox="0 0 240 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- 캡슐 1: 레드/옐로우 (메인) -->
+          <linearGradient id="g-c1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#ff8a80"/>
+            <stop offset="44%"  stop-color="#e53935"/>
+            <stop offset="50%"  stop-color="#b71c1c"/>
+            <stop offset="52%"  stop-color="#fdd835"/>
+            <stop offset="100%" stop-color="#f57f17"/>
+          </linearGradient>
+          <!-- 캡슐 2: 블루/화이트 -->
+          <linearGradient id="g-c2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#82d8ff"/>
+            <stop offset="44%"  stop-color="#0288d1"/>
+            <stop offset="50%"  stop-color="#01579b"/>
+            <stop offset="52%"  stop-color="#eeeeee"/>
+            <stop offset="100%" stop-color="#bdbdbd"/>
+          </linearGradient>
+          <!-- 캡슐 3: 그린/틸 -->
+          <linearGradient id="g-c3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#b9f6ca"/>
+            <stop offset="44%"  stop-color="#388e3c"/>
+            <stop offset="50%"  stop-color="#1b5e20"/>
+            <stop offset="52%"  stop-color="#00bcd4"/>
+            <stop offset="100%" stop-color="#006064"/>
+          </linearGradient>
+          <!-- 캡슐 4: 퍼플/핑크 -->
+          <linearGradient id="g-c4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#ce93d8"/>
+            <stop offset="44%"  stop-color="#7b1fa2"/>
+            <stop offset="50%"  stop-color="#4a148c"/>
+            <stop offset="52%"  stop-color="#f06292"/>
+            <stop offset="100%" stop-color="#ad1457"/>
+          </linearGradient>
+          <!-- 캡슐 5: 오렌지/옐로우 -->
+          <linearGradient id="g-c5" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#ffccbc"/>
+            <stop offset="44%"  stop-color="#e64a19"/>
+            <stop offset="50%"  stop-color="#bf360c"/>
+            <stop offset="52%"  stop-color="#ffee58"/>
+            <stop offset="100%" stop-color="#f9a825"/>
+          </linearGradient>
+
+          <!-- 돔 유리 그라디언트 -->
+          <radialGradient id="g-dome" cx="40%" cy="28%" r="72%">
+            <stop offset="0%"   stop-color="rgba(180,210,255,0.14)"/>
+            <stop offset="55%"  stop-color="rgba(8,10,40,0.78)"/>
+            <stop offset="100%" stop-color="rgba(4,5,20,0.96)"/>
+          </radialGradient>
+          <!-- 돔 프레넬 반사광 -->
+          <radialGradient id="g-dome-shine" cx="35%" cy="22%" r="46%">
+            <stop offset="0%"   stop-color="rgba(255,255,255,0.14)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </radialGradient>
+          <!-- 핸들 -->
+          <radialGradient id="g-handle" cx="35%" cy="28%" r="66%">
+            <stop offset="0%"   stop-color="#ff5252"/>
+            <stop offset="100%" stop-color="#b71c1c"/>
+          </radialGradient>
+          <!-- 바디 -->
+          <linearGradient id="g-body" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#12122a"/>
+            <stop offset="48%"  stop-color="#1c1c36"/>
+            <stop offset="100%" stop-color="#12122a"/>
+          </linearGradient>
+          <!-- 돔 내부 클리핑 -->
+          <clipPath id="dome-clip">
+            <circle cx="120" cy="103" r="79"/>
+          </clipPath>
+        </defs>
+
+        <!-- ── 돔 외곽 글로우 ── -->
+        <circle cx="120" cy="103" r="92" fill="none" stroke="rgba(229,9,20,0.08)" stroke-width="12"/>
+        <circle cx="120" cy="103" r="86" fill="none" stroke="rgba(229,9,20,0.14)" stroke-width="5"/>
+        <!-- 돔 테두리 -->
+        <circle cx="120" cy="103" r="83" fill="#0c0c1e" stroke="#20203c" stroke-width="2.5"/>
+        <!-- 돔 유리 베이스 -->
+        <circle cx="120" cy="103" r="81" fill="url(#g-dome)"/>
+
+        <!-- ── 돔 안 캡슐들 (뒤 → 앞 순서) ── -->
+        <g clip-path="url(#dome-clip)">
+
+          <!-- 캡슐 4: 퍼플/핑크 — 뒤 왼쪽 (소) -->
+          <g transform="translate(79,82) rotate(-14)">
+            <ellipse cx="2"  cy="4"  rx="12" ry="15" fill="rgba(0,0,0,0.45)"/>
+            <ellipse cx="0"  cy="0"  rx="12" ry="15" fill="url(#g-c4)"/>
+            <!-- 광택 하이라이트 -->
+            <ellipse cx="-3.8" cy="-7.5" rx="4.5" ry="3" fill="rgba(255,255,255,0.48)" transform="rotate(-18 -3.8 -7.5)"/>
+            <ellipse cx="-2"  cy="-12"  rx="2"   ry="1.2" fill="rgba(255,255,255,0.25)" transform="rotate(-18 -2 -12)"/>
+            <!-- 이음새 하이라이트 -->
+            <ellipse cx="0"  cy="0"  rx="12" ry="2"  fill="rgba(255,255,255,0.09)"/>
+            <ellipse cx="0"  cy="0"  rx="12" ry="15" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.7"/>
+          </g>
+
+          <!-- 캡슐 5: 오렌지/옐로우 — 뒤 오른쪽 (소) -->
+          <g transform="translate(152,85) rotate(24)">
+            <ellipse cx="2"  cy="4"  rx="13" ry="16" fill="rgba(0,0,0,0.4)"/>
+            <ellipse cx="0"  cy="0"  rx="13" ry="16" fill="url(#g-c5)"/>
+            <ellipse cx="-4" cy="-8" rx="5"   ry="3.2" fill="rgba(255,255,255,0.44)" transform="rotate(-20 -4 -8)"/>
+            <ellipse cx="-2" cy="-13" rx="2"  ry="1.3" fill="rgba(255,255,255,0.22)" transform="rotate(-20 -2 -13)"/>
+            <ellipse cx="0"  cy="0"  rx="13" ry="2.2" fill="rgba(255,255,255,0.09)"/>
+            <ellipse cx="0"  cy="0"  rx="13" ry="16" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.7"/>
+          </g>
+
+          <!-- 캡슐 3: 그린/틸 — 중간 왼쪽 (중) -->
+          <g transform="translate(85,107) rotate(19)">
+            <ellipse cx="2"  cy="5"  rx="17" ry="21" fill="rgba(0,0,0,0.44)"/>
+            <ellipse cx="0"  cy="0"  rx="17" ry="21" fill="url(#g-c3)"/>
+            <ellipse cx="-5.2" cy="-10.5" rx="6.5" ry="4"  fill="rgba(255,255,255,0.45)" transform="rotate(-22 -5.2 -10.5)"/>
+            <ellipse cx="-2.5" cy="-17"   rx="2.5" ry="1.5" fill="rgba(255,255,255,0.24)" transform="rotate(-22 -2.5 -17)"/>
+            <ellipse cx="0"  cy="0"  rx="17" ry="2.8" fill="rgba(255,255,255,0.09)"/>
+            <ellipse cx="0"  cy="0"  rx="17" ry="21" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.7"/>
+          </g>
+
+          <!-- 캡슐 2: 블루/화이트 — 중간 오른쪽 (중) -->
+          <g transform="translate(152,110) rotate(-23)">
+            <ellipse cx="2"  cy="5"  rx="16" ry="20" fill="rgba(0,0,0,0.42)"/>
+            <ellipse cx="0"  cy="0"  rx="16" ry="20" fill="url(#g-c2)"/>
+            <ellipse cx="-5" cy="-10" rx="6"  ry="3.8" fill="rgba(255,255,255,0.52)" transform="rotate(-16 -5 -10)"/>
+            <ellipse cx="-2.5" cy="-16" rx="2.5" ry="1.4" fill="rgba(255,255,255,0.28)" transform="rotate(-16 -2.5 -16)"/>
+            <ellipse cx="0"  cy="0"  rx="16" ry="2.5" fill="rgba(255,255,255,0.09)"/>
+            <ellipse cx="0"  cy="0"  rx="16" ry="20" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.7"/>
+          </g>
+
+          <!-- 캡슐 1: 레드/옐로우 — 맨 앞 중앙 (대, 주인공) -->
+          <g transform="translate(118,122) rotate(7)">
+            <ellipse cx="3"  cy="6"  rx="22" ry="26" fill="rgba(0,0,0,0.5)"/>
+            <ellipse cx="0"  cy="0"  rx="22" ry="26" fill="url(#g-c1)"/>
+            <!-- 큰 하이라이트 -->
+            <ellipse cx="-6.5" cy="-13" rx="8.5" ry="5.5" fill="rgba(255,255,255,0.48)" transform="rotate(-20 -6.5 -13)"/>
+            <!-- 작은 하이라이트 (반사 포인트) -->
+            <ellipse cx="-3"   cy="-20" rx="3"   ry="2"   fill="rgba(255,255,255,0.3)"  transform="rotate(-20 -3 -20)"/>
+            <!-- 이음새 -->
+            <ellipse cx="0"  cy="0"  rx="22" ry="3.3" fill="rgba(255,255,255,0.09)"/>
+            <ellipse cx="0"  cy="0"  rx="22" ry="26" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/>
+          </g>
+
+        </g><!-- /dome-clip -->
+
+        <!-- ── 돔 유리 오버레이 (캡슐 위에 덧씌우는 반사광) ── -->
+        <circle cx="120" cy="103" r="81" fill="url(#g-dome-shine)"/>
+        <!-- 상단 프레넬 아크 -->
+        <path d="M 47 80 A 81 81 0 0 1 193 80"
+              fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 돔 하단 림 어두운 그림자 -->
+        <path d="M 52 148 A 81 81 0 0 0 188 148"
+              fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="2" stroke-linecap="round"/>
+        <!-- 돔 테두리 빨간 글로우 -->
+        <circle cx="120" cy="103" r="81" fill="none" stroke="rgba(229,9,20,0.3)" stroke-width="1.5"/>
+
+        <!-- ── 돔-바디 연결부 ── -->
+        <rect x="42" y="180" width="156" height="17" rx="4" fill="#10102a" stroke="#1e1e3c" stroke-width="1"/>
+        <rect x="48" y="183" width="144" height="8"  rx="2" fill="#0a0a1e"/>
+
+        <!-- ── 머신 바디 ── -->
+        <rect x="26"  y="193" width="188" height="100" rx="15" fill="url(#g-body)"/>
+        <!-- 상단 밴드 -->
+        <rect x="26"  y="193" width="188" height="26"  rx="15" fill="#1c1c38"/>
+        <rect x="26"  y="207" width="188" height="12"  fill="#1c1c38"/>
+        <!-- 측면 장식 세로선 -->
+        <line x1="37"  y1="200" x2="37"  y2="284" stroke="rgba(229,9,20,0.22)" stroke-width="1.5"/>
+        <line x1="203" y1="200" x2="203" y2="284" stroke="rgba(229,9,20,0.22)" stroke-width="1.5"/>
+
+        <!-- 패널 인셋 -->
+        <rect x="44" y="226" width="118" height="56" rx="9" fill="#08081a" stroke="#222240" stroke-width="1"/>
+
+        <!-- 코인 슬롯 -->
+        <rect x="58" y="236" width="26" height="5" rx="2.5" fill="#040412" stroke="#2a2a48" stroke-width="0.8"/>
+        <text x="58" y="250" font-size="6.5" fill="rgba(255,195,50,0.55)" font-family="monospace" letter-spacing="0.5">100 COIN</text>
+
+        <!-- 배출구 트레이 -->
+        <rect x="68" y="263" width="84" height="17" rx="5.5" fill="#05050f" stroke="#242445" stroke-width="1.5"/>
+        <rect x="72" y="266" width="76" height="11"  rx="4"   fill="#030308"/>
+        <line x1="72" y1="269" x2="148" y2="269" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="72" y1="272" x2="148" y2="272" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="72" y1="275" x2="148" y2="275" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+        <!-- ── 핸들 ── -->
+        <circle cx="191" cy="220" r="23"  fill="#0c0c22" stroke="#242444" stroke-width="1.5"/>
+        <circle cx="191" cy="220" r="16"  fill="url(#g-handle)"/>
+        <!-- 핸들 광택 -->
+        <ellipse cx="185.5" cy="214.5" rx="5.5" ry="3.5" fill="rgba(255,255,255,0.32)" transform="rotate(-22 185.5 214.5)"/>
+        <!-- 핸들 십자 -->
+        <line x1="191" y1="211" x2="191" y2="229" stroke="rgba(255,255,255,0.88)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="182" y1="220" x2="200" y2="220" stroke="rgba(255,255,255,0.88)" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- ── 인디케이터 라이트 ── -->
+        <circle cx="191" cy="249" r="4"  fill="#00e676" opacity="0.85"/>
+        <circle cx="191" cy="249" r="6.5" fill="none" stroke="rgba(0,230,118,0.28)" stroke-width="1.2"/>
+        <circle cx="191" cy="263" r="3"  fill="#ffd740" opacity="0.7"/>
+        <circle cx="191" cy="263" r="5"  fill="none" stroke="rgba(255,215,64,0.22)" stroke-width="1"/>
+
+        <!-- 바디 하단 발광 스트립 -->
+        <rect x="26" y="285" width="188" height="5" rx="0" fill="rgba(229,9,20,0.18)"/>
+        <rect x="26" y="288" width="188" height="5" rx="0 0 15 15" fill="rgba(229,9,20,0.08)"/>
+
+        <!-- ── 반짝임 파티클 ── -->
+        <circle class="sparkle s1" cx="26"  cy="54"  r="3.5" fill="#ffd700"/>
+        <circle class="sparkle s2" cx="215" cy="74"  r="2.5" fill="#ff6b6b"/>
+        <circle class="sparkle s3" cx="16"  cy="145" r="3"   fill="#4fc3f7"/>
+        <circle class="sparkle s4" cx="225" cy="124" r="2"   fill="#ffd700"/>
+        <circle class="sparkle s2" cx="14"  cy="80"  r="2"   fill="#ce93d8" style="animation-delay:1.2s"/>
+        <circle class="sparkle s3" cx="228" cy="170" r="2.5" fill="#80cbc4"  style="animation-delay:0.4s"/>
+      </svg>
+
+      <!-- 캡슐 (애니메이션 대상) -->
+      <div id="capsule-wrap">
+        <div id="capsule">
+          <div class="cap-top"></div>
+          <div class="cap-bottom"></div>
+        </div>
+      </div>
+
+      <!-- 에러 메시지 -->
+      <div id="error-msg" class="error hidden"></div>
+    </div>
+
+    <!-- 뽑기 버튼 -->
+    <button id="pull-btn" class="pull-btn" touch-action="manipulation">
+      <span class="btn-inner">뽑 기 !</span>
+    </button>
+
+    <!-- 결과 카드 -->
+    <div id="result" class="result hidden">
+      <div class="result-card">
+        <img id="result-poster" src="" alt="" />
+        <div class="result-info">
+          <h2 id="result-title"></h2>
+          <p id="result-original" class="result-original"></p>
+          <div class="result-meta">
+            <span id="result-date"></span>
+            <span id="result-rating" class="rating"></span>
+          </div>
+          <p id="result-overview"></p>
+        </div>
+      </div>
+      <button id="retry-btn" class="retry-btn">다시 뽑기</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
